@@ -402,6 +402,14 @@ def test_feature_retrieval():
     else:
         passed("Multiple fetch OK")
     
+    # Reversed intervals across a bin edge
+    reversed_1bp = get_possible_genes(index5,"3",64190000,64189999,"A")
+    reversed_2bp = get_possible_genes(index5,"3",64190001,64189999,"A")
+    if not (len(answer) == 2 and reversed_1bp == answer and reversed_2bp == answer):
+        failed("Reversed interval across a bin edge didn't find the multiple fetch genes")
+    else:
+        passed("Reversed interval across a bin edge OK")
+
     # Exact start
     answer = get_possible_genes(index,"3",63819299,63819299,"F")
     if not len(answer) == 1:
