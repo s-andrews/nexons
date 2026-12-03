@@ -1222,8 +1222,9 @@ def get_possible_genes(index, chr, start, end, direction):
     # We need to find all genes which completely surround the reported position
     # Direction is going to be F (forward), R, (reverse) or A (all)
     genes = set()
-    start_bin = int(start/RESOLUTION)
-    end_bin = int(end/RESOLUTION)
+    # start can exceed end by 1-2 bp for a shrunk read interval
+    start_bin = int(min(start, end)/RESOLUTION)
+    end_bin = int(max(start, end)/RESOLUTION)
 
     for b in range(start_bin,end_bin+1):
         if b >= len(index[chr]):
